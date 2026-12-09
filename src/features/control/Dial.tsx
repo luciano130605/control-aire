@@ -4,9 +4,7 @@ import { motion, useSpring, useTransform } from 'motion/react'
 import { useEffect, useRef, type PointerEvent } from 'react'
 import { RollingDigits } from '../../components/ui/RollingDigits'
 import { MODE_TONE, TEMP_MAX, TEMP_MIN } from '../../lib/constants'
-import { fmt1 } from '../../lib/format'
 import { haptic } from '../../lib/haptics'
-import { modeSoft, modeText } from '../../lib/theme'
 import type { Room } from '../../lib/types'
 
 gsap.registerPlugin(InertiaPlugin)
@@ -25,17 +23,6 @@ const tempOfAngle = (deg: number) => Math.round(TEMP_MIN + Math.min(SWEEP, Math.
 const polar = (r: number, f: number) => {
   const a = ((START + SWEEP * f) * Math.PI) / 180
   return [C0 + r * Math.cos(a), C0 + r * Math.sin(a)] as const
-}
-
-function status(room: Room): { text: string; tone: 'mode' | 'done' | 'off' } {
-  if (!room.on) return { text: `Apagado · ${fmt1(room.current)}° ahora`, tone: 'off' }
-  if (room.smart && room.compressor === false && (room.mode === 'cool' || room.mode === 'heat'))
-    return { text: `Termostato en pausa · ${fmt1(room.current)}°`, tone: 'done' }
-  const diff = room.current - room.target
-  if (room.mode === 'cool') return diff > 0.05 ? { text: `Enfriando · ${fmt1(room.current)}° ahora`, tone: 'mode' } : { text: 'Temperatura alcanzada', tone: 'done' }
-  if (room.mode === 'heat') return diff < -0.05 ? { text: `Calentando · ${fmt1(room.current)}° ahora`, tone: 'mode' } : { text: 'Temperatura alcanzada', tone: 'done' }
-  if (room.mode === 'dry') return { text: `Deshumidificando · ${room.humidity}%`, tone: 'mode' }
-  return { text: `Ventilando · ${fmt1(room.current)}° ahora`, tone: 'mode' }
 }
 
 interface Props {
@@ -133,10 +120,6 @@ export function Dial({ room, onChange, onCommit, onPickNumber }: Props) {
     })
   }
 
-  const s = status(room)
-  const pillBg = s.tone === 'off' ? '#ECE9E3' : s.tone === 'done' ? '#DCFCE7' : modeSoft(room.mode)
-  const pillFg = s.tone === 'off' ? '#7A7D85' : s.tone === 'done' ? '#15803D' : modeText(room.mode)
-
   return (
     <div className="relative mx-auto size-[260px]" data-no-swipe>
       <motion.div
@@ -209,10 +192,6 @@ export function Dial({ room, onChange, onCommit, onPickNumber }: Props) {
           <RollingDigits value={room.target} />
           <span className="mt-2 text-[32px]">°</span>
         </motion.button>
-        <motion.span layout className="mt-2.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold whitespace-nowrap" style={{ background: pillBg, color: pillFg, transition: 'background .3s, color .3s' }}>
-          {s.tone === 'done' ? '✓ ' : ''}
-          {s.text}
-        </motion.span>
       </div>
     </div>
   )
