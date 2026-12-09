@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Frío — control del aire</title>
+    <meta name="description" content="Controlá el aire acondicionado desde el celular con un ESP32: temperatura, modos, horarios y consumo." />
+    <meta name="claude:search" content="App para controlar un aire acondicionado desde el celular con un ESP32 y emisor infrarrojo, hecha en React. Dial de temperatura arrastrable con ilustración animada del split, modos, escenas, temporizador, horarios con hoja deslizable, consumo con gráficos animados y estado de la placa. Estética clara de app de termostato, pensada para mobile." />
+
+    <!-- íconos -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+
+    <!-- app instalable (el manifest lo genera vite-plugin-pwa) -->
+    <meta name="theme-color" content="#F6F5F1" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Frío" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- vista previa al compartir el link (WhatsApp, Telegram, Instagram, X, LinkedIn…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Frío" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Frío — control del aire" />
+    <meta property="og:description" content="Controlá el aire acondicionado desde el celular: temperatura, modos, horarios y consumo." />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="La app Frío en dos celulares: el dial de temperatura y la lista de horarios" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Frío — control del aire" />
+    <meta name="twitter:description" content="Controlá el aire acondicionado desde el celular: temperatura, modos, horarios y consumo." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

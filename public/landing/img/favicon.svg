@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset=".55" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs><rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/><rect x="0" y="0" width="512" height="256" rx="116" fill="url(#hl)"/><g transform="translate(256 256) scale(1.0) translate(-256 -256)">
+  <path d="M142.9 369.1A160 160 0 1 1 369.1 369.1" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="22" stroke-linecap="round"/>
+  <path d="M142.9 369.1A160 160 0 0 1 307.8 104.6" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="307.8" cy="104.6" r="24" fill="#fff"/><circle cx="307.8" cy="104.6" r="11" fill="#2F6BFF"/>
+  <path d="M256.0 164.0L256.0 348.0M231.0 184.0L256.0 203.0L281.0 184.0M231.0 328.0L256.0 309.0L281.0 328.0M335.7 210.0L176.3 302.0M305.9 198.3L301.9 229.5L330.9 241.7M181.1 270.3L210.1 282.5L206.1 313.7M335.7 302.0L176.3 210.0M330.9 270.3L301.9 282.5L305.9 313.7M206.1 198.3L210.1 229.5L181.1 241.7" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="22" fill="#2F6BFF" stroke="#fff" stroke-width="14"/>
+</g></svg>
